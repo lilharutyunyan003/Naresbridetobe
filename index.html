@@ -70,18 +70,6 @@
 
         /* ================= ANIMATIONS ================= */
         
-        /* ԱՋԻՑ ՁԱԽ ԱՆԻՄԱՑԻԱ */
-        @keyframes slideFromRightFadeIn {
-            from { 
-                opacity: 0; 
-                transform: translateX(100px); 
-            }
-            to { 
-                opacity: 1; 
-                transform: translateX(0); 
-            }
-        }
-
         /* ՎԱԶՈՂ ՏՈՂԻ ԱՆԸՆԴՀԱՏ ԱՆԻՄԱՑԻԱ */
         @keyframes marquee {
             0% { transform: translateX(0); }
@@ -104,7 +92,7 @@
             transform: translateX(0) scale(1) translateY(0);
         }
 
-        /* ================= FIRST SECTION ================= */
+        /* ================= FIRST SECTION (NO ANIMATION) ================= */
         .hero-section {
             width: 100%;
             height: 100vh;
@@ -130,14 +118,15 @@
             letter-spacing: 4px;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
             
-            /* ՓՈՓՈԽՎԱԾ - ՃԻՇՏ ՄԵՋՏԵՂ */
-            top: 50%;
+            /* ԿԵՆՏՐՈՆԱՑՎԱԾ */
+            top: 40%;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%); 
             
             text-align: center;
             font-family: 'Vrdznagir', serif;
-            opacity: 0; 
+            opacity: 1; /* Միանգամից տեսանելի */
+            z-index: 5;
         }
         
         .bride-to-be {
@@ -148,30 +137,31 @@
             letter-spacing: 6px;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
             
-            /* ՓՈՓՈԽՎԱԾ - ԱՆՈՒՆԻՑ ՆԵՐՔԵՎ, ԲԱՅՑ ՄԵՋՏԵՂԻՆ ՄՈՏ */
-            top: 58%; 
+            /* ԱՆՈՒՆԻՑ ՆԵՐՔԵՎ */
+            top: 52%;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translate(-50%, -50%); 
             
             text-align: center;
             font-family: 'Great Vibes', cursive;
             white-space: nowrap;
-            opacity: 0; 
+            opacity: 1; /* Միանգամից տեսանելի */
+            z-index: 5;
         }
 
-        /* Left Side Info Block Container */
+        /* Info Block Container - ՓՈՓՈԽՎԱԾ (Ձախ կողմ, Bride to be-ի տակ) */
         .info-block-container {
             position: absolute;
-            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՎԵՐԵՎ (45%) */
-            top: 45%; 
-            left: 15%;
-            transform: translateY(-50%);
+            top: 62%; /* Անմիջապես Bride to be-ի տակ */
+            left: 20px; /* Ձախ կողմ */
+            transform: none;
             display: flex;
             flex-direction: column;
-            gap: 10px; /* ՊՈՉԵՐԸ ՄՈՏԵՑՐԵԼ */
+            gap: 10px; 
             z-index: 10;
-            text-align: left;
-            opacity: 0; 
+            text-align: left; /* Ձախ կողմի դասավորություն */
+            opacity: 1; /* Միանգամից տեսանելի */
+            align-items: flex-start; /* Տողերը սկսվում են ձախից */
         }
 
         .row-item {
@@ -181,10 +171,10 @@
             color: #C25E7A;
             font-family: 'Vrdznagir', serif;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            justify-content: flex-start; /* Ձախ կողմ */
         }
 
         .icon-svg {
-            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՓՈՔՐ */
             width: 18px;
             height: 18px;
             stroke: #C25E7A;
@@ -193,7 +183,6 @@
         }
 
         .text-content {
-            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՓՈՔՐ */
             font-size: 1.3rem;
             font-weight: 400;
             letter-spacing: 2px;
@@ -207,7 +196,7 @@
             align-items: center;
             position: relative;
             
-            padding-top: 120px; 
+            padding-top: 40px; /* ՓՈՓՈԽՎԱԾ (Շատ քիչ վերևից) */
             padding-bottom: 20px;
             
             background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_38_c9fa4af3-9183-4db5-bbac-0645e1c52c99.jpg?v=1795893475');
@@ -529,18 +518,19 @@
         /* Mobile responsive */
         @media (max-width: 768px) {
             .name-text {
-                top: 45%; /* Մոբայլում նույնպես մեջտեղ */
+                top: 30%; 
                 font-size: 3.5rem; 
             }
             
             .bride-to-be {
-                top: 55%;
+                top: 42%;
                 font-size: 1.8rem;
             }
 
             .info-block-container { 
-                top: 35%; /* Մոբայլում ավելի վերև */
-                left: 10%;
+                top: 55%; /* Հեռախոսի համար մի փոքր ցածր */
+                left: 20px;
+                transform: none;
                 gap: 8px;
             }
             
@@ -548,6 +538,7 @@
             .icon-svg { width: 16px; height: 16px; }
             
             .message-section {
+                /* ՀԵՌԱԽՈՍԻ ԴԵՊՔՈՒՄ ՏԵՔՍՏԸ ԻՋԵՑՎԱԾ */
                 padding-top: 100px; 
                 padding-bottom: 10px;
                 background-size: contain;       
@@ -616,12 +607,14 @@
                 margin-right: 10px;
             }
             
+            /* ՀԵՌԱԽՈՍԻ ԴԵՊՔՈՒՄ ԴԵՏԱԼՆԵՐԻ ՏԵՔՍՏԸ ԻՋԵՑՎԱԾ */
             .details-content {
                 font-size: 1.1rem;
                 text-align: right;
                 padding: 20px;
                 padding-right: 10px;
                 margin-bottom: 150px; 
+                margin-top: 20px;
             }
 
             .corner-image {
@@ -655,17 +648,18 @@
 
     <!-- MAIN CONTENT WRAPPER -->
     <div class="main-content" id="mainContent">
-        <!-- FIRST SECTION -->
+        <!-- FIRST SECTION (NO ANIMATIONS) -->
         <section class="hero-section">
             <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_44.jpg?v=1795935424" 
                  alt="Harut and Ani Wedding" 
                  class="hero-image">
             
-            <div class="name-text" id="animName">Նարե</div>
+            <!-- No ID needed for animation anymore -->
+            <div class="name-text">Նարե</div>
             
-            <div class="bride-to-be" id="animBride">Bride to be</div>
+            <div class="bride-to-be">Bride to be</div>
             
-            <div class="info-block-container" id="animInfo">
+            <div class="info-block-container">
                 <div class="row-item">
                     <svg class="icon-svg" viewBox="0 0 24 24">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -694,7 +688,7 @@
             </div>
         </section>
 
-        <!-- SECOND SECTION (MESSAGE) -->
+        <!-- SECOND SECTION (MESSAGE) - WITH ANIMATION -->
         <section class="message-section">
             <div class="message-content scroll-animate from-left">
                 <h2 class="message-title">Մեր սիրելի հարսիկ</h2>
@@ -704,7 +698,7 @@
             </div>
         </section>
 
-        <!-- WHITE DATE SECTION (MARQUEE) -->
+        <!-- WHITE DATE SECTION (MARQUEE) - WITH ANIMATION -->
         <section class="white-date-section scroll-animate zoom-in">
             <div class="marquee-wrapper">
                 <span class="date-script-white">
@@ -713,7 +707,7 @@
             </div>
         </section>
 
-        <!-- THIRD SECTION (COUNTDOWN) -->
+        <!-- THIRD SECTION (COUNTDOWN) - WITH ANIMATION -->
         <section class="countdown-section">
             <h2 class="countdown-title scroll-animate from-bottom">Մինչ քո օրը մնացել է</h2>
             <div class="countdown-timer scroll-animate zoom-in" id="countdown">
@@ -736,7 +730,7 @@
             </div>
         </section>
 
-        <!-- FOURTH SECTION (LOCATION) -->
+        <!-- FOURTH SECTION (LOCATION) - WITH ANIMATION -->
         <section class="location-final-section">
             <div class="location-final-content">
                 <h2 class="location-final-title scroll-animate from-right">Սիրով սպասում ենք Քեզ այստեղ</h2>
@@ -756,7 +750,7 @@
             </div>
         </section>
 
-        <!-- DETAILS SECTION -->
+        <!-- DETAILS SECTION - WITH ANIMATION -->
         <section class="details-section">
             <h2 class="details-title scroll-animate from-left">Դետալներ</h2>
             <div class="details-content scroll-animate from-left">
@@ -766,7 +760,7 @@
             <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_47.jpg?v=1795939203" alt="Corner Decoration" class="corner-image scroll-animate from-bottom">
         </section>
 
-        <!-- FINAL SECTION (WAITING + IMAGE) -->
+        <!-- FINAL SECTION (WAITING + IMAGE) - WITH ANIMATION -->
         <section class="final-waiting-section">
             <div class="waiting-card-container">
                 <h2 class="waiting-text scroll-animate from-left">Սպասում ենք Քեզ անհամբեր</h2>
@@ -830,28 +824,8 @@
                 setTimeout(() => {
                     introContainer.classList.add('fade-out');
                     mainContent.classList.add('visible');
-
-                    // ԱՆԻՄԱՑԻԱՆԵՐԻ ԿԱՆՉ (ԱՋԻՑ ՁԱԽ)
-                    setTimeout(() => {
-                        const name = document.getElementById('animName');
-                        const bride = document.getElementById('animBride');
-                        const info = document.getElementById('animInfo');
-                        
-                        if(name) {
-                            name.style.opacity = '1';
-                            name.style.animation = 'slideFromRightFadeIn 1.2s ease-out forwards';
-                        }
-                        if(bride) {
-                            bride.style.opacity = '1';
-                            bride.style.animation = 'slideFromRightFadeIn 1.2s ease-out forwards';
-                            bride.style.animationDelay = '0.3s';
-                        }
-                        if(info) {
-                            info.style.opacity = '1';
-                            info.style.animation = 'slideFromRightFadeIn 1s ease-out forwards';
-                            info.style.animationDelay = '0.6s';
-                        }
-                    }, 800); 
+                    
+                    // No animation trigger for first section elements here
                     
                     setTimeout(() => {
                         introVideo.pause();
@@ -869,7 +843,7 @@
         });
 
 
-        // Scroll Animation Observer
+        // Scroll Animation Observer (RESTORED FOR OTHER SECTIONS)
         const observerOptions = {
             root: null,
             rootMargin: '0px',
