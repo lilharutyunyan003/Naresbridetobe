@@ -1,1 +1,559 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harut & Ani - Wedding</title>
+    
+    <!-- Great Vibes for English/Numbers -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Font Face for Armenian Text */
+        @font-face {
+            font-family: 'Vrdznagir';
+            src: url('Vrdznagir (2).otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vrdznagir', serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* ================= FIRST SECTION ================= */
+        .hero-section {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        @keyframes slideDownFade {
+            from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes slideRightFade {
+            from { opacity: 0; transform: translateY(-50%) translateX(20px); }
+            to { opacity: 1; transform: translateY(-50%) translateX(0); }
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .name-text {
+            position: absolute;
+            color: #D48A9E;
+            font-size: 2.3rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            bottom: 380px;
+            left: 52%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-family: 'Vrdznagir', serif;
+            
+            opacity: 0;
+            animation: slideDownFade 1.2s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        .datetime-block {
+            position: absolute;
+            top: 55%;
+            right: 10px;
+            transform: translateY(-50%);
+            color: #C25E7A;
+            font-family: 'Vrdznagir', serif;
+            z-index: 10;
+            
+            opacity: 0;
+            animation: slideRightFade 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .time-text, .date-text {
+            font-size: 1.6rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .location-block {
+            position: absolute;
+            top: 62%;
+            right: 10px;
+            transform: translateY(-50%);
+            color: #C25E7A;
+            font-family: 'Vrdznagir', serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            
+            opacity: 0;
+            animation: slideRightFade 1s ease-out forwards;
+            animation-delay: 1.8s;
+        }
+
+        .location-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .location-text {
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ================= SECOND SECTION (MESSAGE) ================= */
+        .message-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            /* Փոփոխված է՝ տեքստը վերև բարձրացնելու համար */
+            padding-top: 15vh; 
+            padding-bottom: 0; 
+            
+            background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_38_c9fa4af3-9183-4db5-bbac-0645e1c52c99.jpg?v=1795893475');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .message-content {
+            text-align: center;
+            padding: 10px;
+            z-index: 2;
+            max-width: 80%;
+        }
+
+        .message-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #8B2252;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-family: 'Vrdznagir', serif;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.6);
+            white-space: nowrap;
+        }
+
+        .message-body {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #8B2252;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            font-family: 'Vrdznagir', serif;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        /* ================= WHITE DATE SECTION ================= */
+        .white-date-section {
+            width: 100%;
+            min-height: 30vh;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .date-script-white {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            font-weight: 700;
+            color: rgba(212, 138, 158, 0.8);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.05);
+            letter-spacing: 3px;
+            white-space: nowrap;
+            
+            opacity: 0;
+            animation: slideUpFade 2s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* Scroll Animation */
+        .scroll-fade-in {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .scroll-fade-in.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ================= THIRD SECTION (COUNTDOWN) ================= */
+        .countdown-section {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative;
+            
+            background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_42.jpg?v=1795929484');
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            padding-top: 0;
+            padding-bottom: 40px;
+        }
+
+        .countdown-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8B2252;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            font-family: 'Vrdznagir', serif;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-top: 120px; 
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 10px;
+            font-family: 'Vrdznagir', serif;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 8px 10px;
+            border-radius: 6px;
+            backdrop-filter: blur(5px);
+            min-width: 55px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .time-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #8B2252;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.6rem;
+            color: #8B2252;
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Vrdznagir', serif;
+        }
+
+        /* ================= FOURTH SECTION (LOCATION) ================= */
+        .location-final-section {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            /* Փոփոխված է՝ վերնագիրը վերև բարձրացնելու համար */
+            justify-content: flex-start; 
+            align-items: flex-end; 
+            position: relative;
+            
+            background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_43.jpg?v=1795931835');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            padding: 60px 20px;
+            text-align: right;
+        }
+
+        .location-final-content {
+            max-width: 80%;
+            margin-right: 0; 
+            width: 100%;
+        }
+
+        .location-final-title {
+            font-size: 2.2rem; 
+            font-weight: 600;
+            color: #8B2252;
+            margin-bottom: 40px;
+            /* Փոփոխված է՝ վերնագիրը վերև բարձրացնելու համար */
+            margin-top: 0; 
+            font-family: 'Vrdznagir', serif;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.9);
+            white-space: nowrap;
+        }
+
+        .location-final-address {
+            font-size: 1.4rem; 
+            color: #C25E7A;
+            margin-bottom: 20px;
+            font-family: 'Vrdznagir', serif;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.9);
+            line-height: 1.4;
+        }
+
+        .map-link-container {
+            margin-bottom: 30px;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem; 
+            color: #8B2252;
+            text-decoration: none;
+            border-bottom: 1px solid #8B2252;
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+            font-family: 'Vrdznagir', serif;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.9);
+        }
+
+        .map-link:hover {
+            color: #C25E7A;
+            border-bottom-color: #C25E7A;
+        }
+
+        .map-icon-svg {
+            width: 20px;
+            height: 20px;
+            fill: #8B2252;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .datetime-block { top: 50%; right: 15px; }
+            .location-block { top: 58%; right: 15px; }
+            .time-text, .date-text { font-size: 1.3rem; gap: 15px; }
+            .location-text { font-size: 1rem; }
+            
+            .message-section {
+                padding-top: 10vh; /* Հեռախոսով նույնպես վերև */
+                padding-bottom: 0;
+                background-size: contain;       
+                background-repeat: no-repeat;   
+                background-position: center 5%; 
+            }
+
+            .message-title { 
+                font-size: 1.1rem; 
+                white-space: nowrap; 
+            }
+            .message-body { font-size: 0.75rem; }
+
+            .white-date-section {
+                min-height: 20vh;
+                padding: 20px 0;
+            }
+
+            .date-script-white {
+                font-size: 3.5rem;
+            }
+
+            .countdown-section {
+                padding-top: 0;
+            }
+
+            .countdown-title {
+                font-size: 0.8rem;
+                margin-top: 80px; 
+            }
+
+            .countdown-timer {
+                gap: 8px;
+            }
+
+            .time-unit {
+                padding: 6px 8px;
+                min-width: 45px;
+            }
+
+            .time-value {
+                font-size: 1.2rem;
+            }
+
+            .location-final-content {
+                max-width: 90%;
+            }
+
+            .location-final-title {
+                font-size: 1.6rem; 
+                white-space: normal;
+                margin-top: 10px;
+            }
+            
+            .location-final-address {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FIRST SECTION -->
+    <section class="hero-section">
+        <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/IMG_7864_2.jpg?v=1795889022" 
+             alt="Harut and Ani Wedding" 
+             class="hero-image">
+        
+        <div class="datetime-block">
+            <div class="top-row">
+                <span class="time-text">17:00</span>
+                <span class="date-text">07 | 03 | 2027</span>
+            </div>
+        </div>
+
+        <div class="location-block">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="#C25E7A" stroke-width="1.5">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span class="location-text">Collective Yerevan</span>
+        </div>
+
+        <div class="name-text">Նարե</div>
+    </section>
+
+    <!-- SECOND SECTION (MESSAGE) -->
+    <section class="message-section">
+        <div class="message-content scroll-fade-in">
+            <h2 class="message-title">Մեր սիրելի հարսիկ</h2>
+            <p class="message-body">
+                Սպասում ենք այն պահին, երբ կտոնենք քո կյանքի նոր փուլի առիթը քեզ հետ։
+            </p>
+        </div>
+    </section>
+
+    <!-- WHITE DATE SECTION -->
+    <section class="white-date-section">
+        <span class="date-script-white">07.03.2027</span>
+    </section>
+
+    <!-- THIRD SECTION (COUNTDOWN) -->
+    <section class="countdown-section">
+        <h2 class="countdown-title scroll-fade-in">Մինչ քո օրը մնացել է</h2>
+        <div class="countdown-timer scroll-fade-in" id="countdown">
+            <div class="time-unit">
+                <span class="time-value" id="days">00</span>
+                <span class="time-label">Օր</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="hours">00</span>
+                <span class="time-label">Ժամ</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="minutes">00</span>
+                <span class="time-label">Րոպե</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="seconds">00</span>
+                <span class="time-label">Վայրկ</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOURTH SECTION (LOCATION) -->
+    <section class="location-final-section">
+        <div class="location-final-content">
+            <h2 class="location-final-title scroll-fade-in">Սիրով սպասում ենք Քեզ այստեղ</h2>
+            <div class="location-final-address scroll-fade-in">
+                Collective Yerevan<br>
+                Պուշկինի փողոց 40, Երևան
+            </div>
+            
+            <div class="map-link-container scroll-fade-in">
+                <a href="https://maps.google.com/?q=Collective+Yerevan+Pushkin+40" target="_blank" class="map-link">
+                    <svg class="map-icon-svg" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    Տեսնել քարտեզում
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Countdown Timer Logic
+        const weddingDate = new Date('March 7, 2027 17:00:00').getTime();
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<div class="time-value" style="font-size: 2rem;">Հարսանիքի օրն է!</div>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        };
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
