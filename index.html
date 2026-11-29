@@ -74,11 +74,11 @@
         @keyframes slideFromRightFadeIn {
             from { 
                 opacity: 0; 
-                transform: translateX(100px); /* Սկզբում աջ է */
+                transform: translateX(100px); 
             }
             to { 
                 opacity: 1; 
-                transform: translateX(0); /* Վերջում՝ իր տեղում */
+                transform: translateX(0); 
             }
         }
 
@@ -129,12 +129,15 @@
             font-weight: 400;
             letter-spacing: 4px;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-            top: 160px; 
+            
+            /* ՓՈՓՈԽՎԱԾ - ՃԻՇՏ ՄԵՋՏԵՂ */
+            top: 50%;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translate(-50%, -50%);
+            
             text-align: center;
             font-family: 'Vrdznagir', serif;
-            opacity: 0; /* JS-ը կմիացնի */
+            opacity: 0; 
         }
         
         .bride-to-be {
@@ -144,48 +147,54 @@
             font-weight: 400;
             letter-spacing: 6px;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-            top: 240px; 
+            
+            /* ՓՈՓՈԽՎԱԾ - ԱՆՈՒՆԻՑ ՆԵՐՔԵՎ, ԲԱՅՑ ՄԵՋՏԵՂԻՆ ՄՈՏ */
+            top: 58%; 
             left: 50%;
             transform: translateX(-50%);
+            
             text-align: center;
             font-family: 'Great Vibes', cursive;
             white-space: nowrap;
-            opacity: 0; /* JS-ը կմիացնի */
+            opacity: 0; 
         }
 
         /* Left Side Info Block Container */
         .info-block-container {
             position: absolute;
-            top: 60%; 
+            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՎԵՐԵՎ (45%) */
+            top: 45%; 
             left: 15%;
             transform: translateY(-50%);
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 10px; /* ՊՈՉԵՐԸ ՄՈՏԵՑՐԵԼ */
             z-index: 10;
             text-align: left;
-            opacity: 0; /* JS-ը կմիացնի */
+            opacity: 0; 
         }
 
         .row-item {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             color: #C25E7A;
             font-family: 'Vrdznagir', serif;
             text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
         }
 
         .icon-svg {
-            width: 24px;
-            height: 24px;
+            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՓՈՔՐ */
+            width: 18px;
+            height: 18px;
             stroke: #C25E7A;
             fill: none;
             stroke-width: 1.5;
         }
 
         .text-content {
-            font-size: 1.6rem;
+            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՓՈՔՐ */
+            font-size: 1.3rem;
             font-weight: 400;
             letter-spacing: 2px;
         }
@@ -512,7 +521,6 @@
             width: 100%;
             height: auto;
             display: block;
-            /* ՊԱՀՊԱՆՈՒՄ Է ԱՄԲՈՂՋԱԿԱՆ ՉԱՓԸ */
             object-fit: contain; 
             max-height: 450px; 
             z-index: 1;
@@ -521,23 +529,23 @@
         /* Mobile responsive */
         @media (max-width: 768px) {
             .name-text {
-                top: 140px;
+                top: 45%; /* Մոբայլում նույնպես մեջտեղ */
                 font-size: 3.5rem; 
             }
             
             .bride-to-be {
-                top: 210px;
+                top: 55%;
                 font-size: 1.8rem;
             }
 
             .info-block-container { 
-                top: 60%; 
+                top: 35%; /* Մոբայլում ավելի վերև */
                 left: 10%;
-                gap: 10px;
+                gap: 8px;
             }
             
-            .text-content { font-size: 1.3rem; }
-            .icon-svg { width: 20px; height: 20px; }
+            .text-content { font-size: 1.1rem; }
+            .icon-svg { width: 16px; height: 16px; }
             
             .message-section {
                 padding-top: 100px; 
@@ -554,7 +562,6 @@
             .white-date-section {
                 min-height: 10vh;
                 padding: 5px 0;
-                /* ԱՎԵԼԻ ՇԱՏ ՀԵՌԱՎՈՐՈՒԹՅՈՒՆ ՀԵՌԱԽՈՍՈՎ */
                 margin-top: -50px; 
             }
 
@@ -641,7 +648,6 @@
 
     <!-- INTRO VIDEO SECTION -->
     <div class="intro-video-container" id="introVideoContainer">
-        <!-- POSTER-Ը ՆՈՐ ՆԿԱՐՆ Է, ԻՍԿ ՎԻԴԵՈՆ ՍՏԱՐՏԻՑ ՀԵՏՈ ԿԲԵՌՆԻ -->
         <video id="introVideo" muted playsinline preload="auto" poster="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/photo_2026-11-29_15-05-02.jpg?v=1795950327">
             <source src="https://cdn.shopify.com/videos/c/o/v/95e809c20c25416fba273e04c444bd0b.mp4" type="video/mp4">
         </video>
@@ -651,7 +657,6 @@
     <div class="main-content" id="mainContent">
         <!-- FIRST SECTION -->
         <section class="hero-section">
-            <!-- ՎԵՐԱԴԱՐՁՎԱԾ Է ՆԱԽԿԻՆ ՆԿԱՐԸ -->
             <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_44.jpg?v=1795935424" 
                  alt="Harut and Ani Wedding" 
                  class="hero-image">
@@ -684,7 +689,7 @@
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg>
-                    <span class="text-content" style="font-size: 1.3rem;">Collective Yerevan</span>
+                    <span class="text-content" style="font-size: 1.1rem;">Collective Yerevan</span>
                 </div>
             </div>
         </section>
