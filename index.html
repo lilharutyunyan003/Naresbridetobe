@@ -28,6 +28,7 @@
             background-color: #fff;
             color: #333;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* ================= INTRO VIDEO SECTION ================= */
@@ -60,7 +61,7 @@
 
         /* ================= MAIN CONTENT ================= */
         .main-content {
-            opacity: 0;
+            opacity: 0; 
             transition: opacity 1.5s ease-in-out;
         }
         
@@ -103,6 +104,7 @@
         .scroll-animate {
             opacity: 0;
             transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            -webkit-transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .scroll-animate.from-left { transform: translateX(-100px); }
@@ -113,6 +115,7 @@
         .scroll-animate.active {
             opacity: 1;
             transform: translateX(0) scale(1) translateY(0);
+            -webkit-transform: translateX(0) scale(1) translateY(0);
         }
 
         /* ================= FIRST SECTION ================= */
@@ -149,10 +152,6 @@
             opacity: 0;
         }
         
-        .name-text.animate {
-            animation: slideDownFade 1.2s ease-out forwards;
-        }
-
         /* Bride to be - CENTERED UNDER NAME */
         .bride-to-be {
             position: absolute;
@@ -170,11 +169,6 @@
             
             opacity: 0;
         }
-        
-        .bride-to-be.animate {
-            animation: slideDownFade 1.2s ease-out forwards; 
-            animation-delay: 0.3s;
-        }
 
         /* Left Side Info Block Container */
         .info-block-container {
@@ -188,11 +182,6 @@
             z-index: 10;
             text-align: left;
             opacity: 0;
-        }
-        
-        .info-block-container.animate {
-            animation: slideFromLeft 1s ease-out forwards;
-            animation-delay: 0.6s;
         }
 
         .row-item {
@@ -225,7 +214,7 @@
             justify-content: flex-start;
             align-items: center;
             position: relative;
-            padding-top: 130px;
+            padding-top: 100px; 
             padding-bottom: 20px;
             
             background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_38_c9fa4af3-9183-4db5-bbac-0645e1c52c99.jpg?v=1795893475');
@@ -296,6 +285,7 @@
             letter-spacing: 5px;
             white-space: nowrap;
             animation: marquee 20s linear infinite; 
+            -webkit-animation: marquee 20s linear infinite;
             padding-left: 100%;
         }
 
@@ -455,14 +445,14 @@
             background-position: center;
             background-repeat: no-repeat;
             
-            padding-right: 0; /* ԿՊՑՎԱԾ ԱՋ ԵԶՐԻՆ */
+            padding-right: 0; 
             padding-left: 20px;
             padding-top: 20px;
         }
 
         .corner-image {
             position: absolute;
-            bottom: -150px; /* ԻՋԵՑՎԱԾ ԷՋԻՑ ՆԵՐՔԵՎ */
+            bottom: -150px; 
             right: 0;
             width: 350px; 
             max-width: 60%;
@@ -476,15 +466,15 @@
             color: #8B2252;
             margin-top: 450px; 
             margin-bottom: 20px;
-            margin-right: 20px; /* ՓՈՔՐ ՀԵՏՔ ԱՋ ԵԶՐԻՑ */
+            margin-right: 20px; 
             font-family: 'Vrdznagir', serif;
             text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.9);
-            text-align: right; /* ԱՋ ԴԱՍԱՎՈՐՈՒԹՅՈՒՆ */
+            text-align: right; 
             z-index: 2;
         }
 
         .details-content {
-            text-align: right; /* ԱՋ ԴԱՍԱՎՈՐՈՒԹՅՈՒՆ */
+            text-align: right; 
             max-width: 500px;
             font-size: 1.4rem; 
             color: #C25E7A;
@@ -567,12 +557,14 @@
             .icon-svg { width: 20px; height: 20px; }
             
             .message-section {
-                padding-top: 110px;
+                padding-top: 80px; 
                 padding-bottom: 10px;
+                /* ՓՈՓՈԽՎԱԾ - ՆԿԱՐԸ ԻՐԱԿԱՆ ՉԱՓՈՎ (Contain) */
                 background-size: contain;       
                 background-repeat: no-repeat;   
-                background-position: center 5%; 
-                min-height: 400px;
+                background-position: center top; 
+                min-height: auto; /* Հեռացնում ենք ֆիքսված բարձրությունը */
+                height: auto;
             }
 
             .message-title { font-size: 1.1rem; white-space: nowrap; }
@@ -581,7 +573,7 @@
             .white-date-section {
                 min-height: 10vh;
                 padding: 5px 0;
-                margin-top: -100px;
+                margin-top: -50px;
             }
 
             .date-script-white {
@@ -610,6 +602,13 @@
                 font-size: 1.6rem;
             }
 
+            .location-final-section {
+                 /* ՓՈՓՈԽՎԱԾ - ՆԿԱՐԸ ԻՐԱԿԱՆ ՉԱՓՈՎ */
+                background-size: cover;
+                min-height: auto;
+                padding: 40px 20px;
+            }
+
             .location-final-content {
                 max-width: 90%;
             }
@@ -625,13 +624,18 @@
 
             .details-section {
                 padding-right: 0;
-                align-items: flex-end; /* Մոբայլում նույնպես աջ */
+                align-items: flex-end; 
+                /* ՓՈՓՈԽՎԱԾ - ՆԿԱՐԸ ԻՐԱԿԱՆ ՉԱՓՈՎ */
+                background-size: cover;
+                min-height: auto;
+                height: auto;
+                padding-bottom: 200px; /* Տեղ նկարի համար */
             }
 
             .details-title {
                 font-size: 2rem;
                 text-align: right;
-                margin-top: 250px; 
+                margin-top: 100px; /* Պակաս իջեցնենք մոբայլում */
                 margin-right: 10px;
             }
             
@@ -640,12 +644,12 @@
                 text-align: right;
                 padding: 20px;
                 padding-right: 10px;
-                margin-bottom: 150px; 
+                margin-bottom: 50px; 
             }
 
             .corner-image {
                 width: 250px; 
-                bottom: -80px;
+                bottom: -50px;
             }
 
             .waiting-text {
@@ -667,6 +671,7 @@
 
     <!-- INTRO VIDEO SECTION (NO TEXT OVERLAY) -->
     <div class="intro-video-container" id="introVideoContainer">
+        <!-- playsinline և muted կարևոր են iPhone-ի համար -->
         <video id="introVideo" muted playsinline preload="auto">
             <source src="https://cdn.shopify.com/videos/c/o/v/95e809c20c25416fba273e04c444bd0b.mp4" type="video/mp4">
         </video>
@@ -834,11 +839,15 @@
         const bgMusic = document.getElementById('bg-music');
         let hasPlayed = false;
 
-        // 1. Load video and pause at 0.01s to create a clean "poster" image effect
+        // 1. Load video and pause at 0.1s to create a clean "poster" image effect
+        // This helps fix iPhone loading issues by forcing the browser to render the first frame
         introVideo.addEventListener('loadeddata', function() {
-            introVideo.currentTime = 0.01; // Very start
+            introVideo.currentTime = 0.1; 
             introVideo.pause();
         }, { once: true });
+        
+        // Force load immediately
+        introVideo.load();
 
         const openInvitation = () => {
             if (hasPlayed) return;
@@ -846,7 +855,7 @@
 
             // Play video from start
             introVideo.currentTime = 0;
-            introVideo.playbackRate = 1.0; // Natural speed
+            introVideo.playbackRate = 1.0; 
             
             // START MUSIC IMMEDIATELY ON TOUCH
             bgMusic.play().catch(e => console.log("Music autoplay blocked"));
@@ -860,11 +869,26 @@
                     // Show Main Content
                     mainContent.classList.add('visible');
 
-                    // Trigger First Screen Animations
+                    // Trigger First Screen Animations MANUALLY via JS
                     setTimeout(() => {
-                        document.getElementById('animName').classList.add('animate');
-                        document.getElementById('animBride').classList.add('animate');
-                        document.getElementById('animInfo').classList.add('animate');
+                        const name = document.getElementById('animName');
+                        const bride = document.getElementById('animBride');
+                        const info = document.getElementById('animInfo');
+                        
+                        if(name) {
+                            name.style.opacity = '1';
+                            name.style.animation = 'slideDownFade 1.2s ease-out forwards';
+                        }
+                        if(bride) {
+                            bride.style.opacity = '1';
+                            bride.style.animation = 'slideDownFade 1.2s ease-out forwards';
+                            bride.style.animationDelay = '0.3s';
+                        }
+                        if(info) {
+                            info.style.opacity = '1';
+                            info.style.animation = 'slideFromLeft 1s ease-out forwards';
+                            info.style.animationDelay = '0.6s';
+                        }
                     }, 800); 
                     
                     setTimeout(() => {
