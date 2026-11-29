@@ -60,7 +60,7 @@
 
         /* ================= MAIN CONTENT ================= */
         .main-content {
-            opacity: 0; /* Սկզբում թաքնված */
+            opacity: 0; 
             transition: opacity 1.5s ease-in-out;
         }
         
@@ -69,34 +69,11 @@
         }
 
         /* ================= ANIMATIONS ================= */
-        @keyframes slideDownFade {
-            from { opacity: 0; transform: translateX(-50%) translateY(-50px); }
-            to { opacity: 1; transform: translateX(-50%) translateY(0); }
-        }
-
-        @keyframes slideFromLeft {
-            from { opacity: 0; transform: translateX(-100px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        @keyframes slideFromRight {
-            from { opacity: 0; transform: translateX(100px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        @keyframes zoomIn {
-            from { opacity: 0; transform: scale(0.5); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
-        }
         
-        @keyframes slideUpCard {
-            from { opacity: 0; transform: translateY(100px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* ՎԱԶՈՂ ՏՈՂԻ ԱՆԸՆԴՀԱՏ ԱՆԻՄԱՑԻԱ */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
 
         /* Scroll Animation Base Class */
@@ -145,11 +122,9 @@
             transform: translateX(-50%);
             text-align: center;
             font-family: 'Vrdznagir', serif;
-            
-            opacity: 0; /* JS will handle this */
+            opacity: 1; 
         }
         
-        /* Bride to be - CENTERED UNDER NAME */
         .bride-to-be {
             position: absolute;
             color: #D48A9E;
@@ -163,14 +138,14 @@
             text-align: center;
             font-family: 'Great Vibes', cursive;
             white-space: nowrap;
-            
-            opacity: 0; /* JS will handle this */
+            opacity: 1; 
         }
 
         /* Left Side Info Block Container */
         .info-block-container {
             position: absolute;
-            top: 50%; 
+            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՆԵՐՔԵՎ (60%) */
+            top: 60%; 
             left: 15%;
             transform: translateY(-50%);
             display: flex;
@@ -178,7 +153,7 @@
             gap: 15px;
             z-index: 10;
             text-align: left;
-            opacity: 0; /* JS will handle this */
+            opacity: 1; 
         }
 
         .row-item {
@@ -211,7 +186,9 @@
             justify-content: flex-start;
             align-items: center;
             position: relative;
-            padding-top: 180px; /* ՓՈՓՈԽՎԱԾ - ԻՋԵՑՎԱԾ */
+            
+            /* ՓՈՓՈԽՎԱԾ - ՄԻ ՓՈՔՐ ԻՋԵՑՎԱԾ (120px) */
+            padding-top: 120px; 
             padding-bottom: 20px;
             
             background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_38_c9fa4af3-9183-4db5-bbac-0645e1c52c99.jpg?v=1795893475');
@@ -281,8 +258,8 @@
             text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.05);
             letter-spacing: 5px;
             white-space: nowrap;
-            animation: marquee 20s linear infinite; 
-            padding-left: 100%;
+            /* ԱՆԸՆԴՀԱՏ ՎԱԶՈՂ ԱՆԻՄԱՑԻԱ */
+            animation: marquee 25s linear infinite; 
         }
 
         /* ================= THIRD SECTION (COUNTDOWN) ================= */
@@ -432,23 +409,23 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-start; 
-            align-items: flex-end; /* ԱՋԱԿՈՂՄՅԱՆ ԴԱՍԱՎՈՐՈՒԹՅՈՒՆ */
-            position: relative;
+            align-items: flex-end; 
             
-            /* ՆՈՐ ՖՈՆ */
             background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_50.jpg?v=1795945340');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             
-            padding-right: 0; /* ԿՊՑՎԱԾ ԱՋ ԵԶՐԻՆ */
+            padding-right: 0; 
             padding-left: 20px;
             padding-top: 20px;
+            position: relative;
         }
 
         .corner-image {
             position: absolute;
-            bottom: -150px; /* ԻՋԵՑՎԱԾ ԷՋԻՑ ՆԵՐՔԵՎ */
+            /* ՓՈՓՈԽՎԱԾ - ԱՎԵԼԻ ՆԵՐՔԵՎ (-150px), ՈՐ ՉԽԱՆԳԱՐԻ */
+            bottom: -150px; 
             right: 0;
             width: 350px; 
             max-width: 60%;
@@ -505,6 +482,7 @@
             align-items: center;
             padding: 40px 0; 
             background-color: #fff;
+            z-index: 2;
         }
 
         .waiting-text {
@@ -517,7 +495,6 @@
             font-weight: 600;
             font-family: 'Vrdznagir', serif;
             text-align: center;
-            z-index: 2;
             white-space: nowrap;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -529,6 +506,7 @@
             display: block;
             object-fit: cover;
             max-height: 400px; 
+            z-index: 1;
         }
 
         /* Mobile responsive */
@@ -544,7 +522,7 @@
             }
 
             .info-block-container { 
-                top: 50%; 
+                top: 60%; /* Մոբայլում նույնպես ներքև */
                 left: 10%;
                 gap: 10px;
             }
@@ -553,7 +531,7 @@
             .icon-svg { width: 20px; height: 20px; }
             
             .message-section {
-                padding-top: 150px; /* Մոբայլում նույնպես իջեցնենք */
+                padding-top: 100px; 
                 padding-bottom: 10px;
                 background-size: contain;       
                 background-repeat: no-repeat;   
@@ -631,7 +609,7 @@
 
             .corner-image {
                 width: 250px; 
-                bottom: -80px;
+                bottom: -100px; /* Մոբայլում նույնպես ներքև */
             }
 
             .waiting-text {
@@ -653,7 +631,7 @@
 
     <!-- INTRO VIDEO SECTION (NO TEXT OVERLAY) -->
     <div class="intro-video-container" id="introVideoContainer">
-        <video id="introVideo" muted playsinline preload="auto">
+        <video id="introVideo" muted playsinline preload="auto" poster="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_44.jpg?v=1795935424">
             <source src="https://cdn.shopify.com/videos/c/o/v/95e809c20c25416fba273e04c444bd0b.mp4" type="video/mp4">
         </video>
     </div>
@@ -666,13 +644,11 @@
                  alt="Harut and Ani Wedding" 
                  class="hero-image">
             
-            <div class="name-text" id="animName">Նարե</div>
+            <div class="name-text">Նարե</div>
             
-            <div class="bride-to-be" id="animBride">Bride to be</div>
+            <div class="bride-to-be">Bride to be</div>
             
-            <!-- Info Block: Date -> Time -> Location -->
-            <div class="info-block-container" id="animInfo">
-                <!-- Date with Icon -->
+            <div class="info-block-container">
                 <div class="row-item">
                     <svg class="icon-svg" viewBox="0 0 24 24">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -683,7 +659,6 @@
                     <span class="text-content">07 | 03 | 2027</span>
                 </div>
                 
-                <!-- Time with Icon -->
                 <div class="row-item">
                     <svg class="icon-svg" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="10"></circle>
@@ -692,7 +667,6 @@
                     <span class="text-content">17:00</span>
                 </div>
 
-                <!-- Location with Icon -->
                 <div class="row-item">
                     <svg class="icon-svg" viewBox="0 0 24 24">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -716,7 +690,10 @@
         <!-- WHITE DATE SECTION (MARQUEE) -->
         <section class="white-date-section scroll-animate zoom-in">
             <div class="marquee-wrapper">
-                <span class="date-script-white">07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027</span>
+                <!-- Կրկնվող տեքստ անընդհատ վազելու համար -->
+                <span class="date-script-white">
+                    07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027 &nbsp;&nbsp;&nbsp; 07.03.2027
+                </span>
             </div>
         </section>
 
@@ -813,75 +790,45 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // Intro Video Logic with "Fake Poster" Trick
+        // Intro Video Logic
         const introContainer = document.getElementById('introVideoContainer');
         const introVideo = document.getElementById('introVideo');
         const mainContent = document.getElementById('mainContent');
         const bgMusic = document.getElementById('bg-music');
         let hasPlayed = false;
 
-        // 1. Load video and pause at 0.1s to create a clean "poster" image effect
         introVideo.addEventListener('loadeddata', function() {
-            introVideo.currentTime = 0.1; 
-            introVideo.pause();
+            if (!hasPlayed) {
+                introVideo.currentTime = 0.1; 
+                introVideo.pause();
+            }
         }, { once: true });
 
         const openInvitation = () => {
             if (hasPlayed) return;
             hasPlayed = true;
 
-            // Play video from start
             introVideo.currentTime = 0;
             introVideo.playbackRate = 1.0; 
             
-            // START MUSIC IMMEDIATELY ON TOUCH
             bgMusic.play().catch(e => console.log("Music autoplay blocked"));
 
             introVideo.play().then(() => {
-                // Stop after 5 seconds
                 setTimeout(() => {
-                    // Fade out intro
                     introContainer.classList.add('fade-out');
-                    
-                    // Show Main Content
                     mainContent.classList.add('visible');
 
-                    // Trigger First Screen Animations MANUALLY via JS
-                    // This ensures they appear even if CSS animations failed on mobile
-                    setTimeout(() => {
-                        const name = document.getElementById('animName');
-                        const bride = document.getElementById('animBride');
-                        const info = document.getElementById('animInfo');
-                        
-                        if(name) {
-                            name.style.opacity = '1';
-                            name.style.animation = 'slideDownFade 1.2s ease-out forwards';
-                        }
-                        if(bride) {
-                            bride.style.opacity = '1';
-                            bride.style.animation = 'slideDownFade 1.2s ease-out forwards';
-                            bride.style.animationDelay = '0.3s';
-                        }
-                        if(info) {
-                            info.style.opacity = '1';
-                            info.style.animation = 'slideFromLeft 1s ease-out forwards';
-                            info.style.animationDelay = '0.6s';
-                        }
-                    }, 800); 
-                    
                     setTimeout(() => {
                         introVideo.pause();
                     }, 2000);
-                }, 5000); // 5 seconds duration
+                }, 5000); 
             }).catch(err => {
                 console.log("Play failed", err);
-                // Fallback if play fails
                 introContainer.classList.add('fade-out');
                 mainContent.classList.add('visible');
             });
         };
 
-        // Click anywhere on intro to start
         introContainer.addEventListener('click', () => {
             openInvitation();
         });
