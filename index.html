@@ -28,7 +28,6 @@
             background-color: #fff;
             color: #333;
             overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
         }
 
         /* ================= INTRO VIDEO SECTION ================= */
@@ -61,7 +60,7 @@
 
         /* ================= MAIN CONTENT ================= */
         .main-content {
-            opacity: 0; 
+            opacity: 0; /* Սկզբում թաքնված */
             transition: opacity 1.5s ease-in-out;
         }
         
@@ -104,7 +103,6 @@
         .scroll-animate {
             opacity: 0;
             transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-            -webkit-transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .scroll-animate.from-left { transform: translateX(-100px); }
@@ -115,7 +113,6 @@
         .scroll-animate.active {
             opacity: 1;
             transform: translateX(0) scale(1) translateY(0);
-            -webkit-transform: translateX(0) scale(1) translateY(0);
         }
 
         /* ================= FIRST SECTION ================= */
@@ -149,7 +146,7 @@
             text-align: center;
             font-family: 'Vrdznagir', serif;
             
-            opacity: 0;
+            opacity: 0; /* JS will handle this */
         }
         
         /* Bride to be - CENTERED UNDER NAME */
@@ -167,7 +164,7 @@
             font-family: 'Great Vibes', cursive;
             white-space: nowrap;
             
-            opacity: 0;
+            opacity: 0; /* JS will handle this */
         }
 
         /* Left Side Info Block Container */
@@ -181,7 +178,7 @@
             gap: 15px;
             z-index: 10;
             text-align: left;
-            opacity: 0;
+            opacity: 0; /* JS will handle this */
         }
 
         .row-item {
@@ -214,7 +211,7 @@
             justify-content: flex-start;
             align-items: center;
             position: relative;
-            padding-top: 100px; 
+            padding-top: 180px; /* ՓՈՓՈԽՎԱԾ - ԻՋԵՑՎԱԾ */
             padding-bottom: 20px;
             
             background-image: url('https://cdn.shopify.com/s/files/1/0771/6290/5791/files/download_38_c9fa4af3-9183-4db5-bbac-0645e1c52c99.jpg?v=1795893475');
@@ -285,7 +282,6 @@
             letter-spacing: 5px;
             white-space: nowrap;
             animation: marquee 20s linear infinite; 
-            -webkit-animation: marquee 20s linear infinite;
             padding-left: 100%;
         }
 
@@ -445,14 +441,14 @@
             background-position: center;
             background-repeat: no-repeat;
             
-            padding-right: 0; 
+            padding-right: 0; /* ԿՊՑՎԱԾ ԱՋ ԵԶՐԻՆ */
             padding-left: 20px;
             padding-top: 20px;
         }
 
         .corner-image {
             position: absolute;
-            bottom: -150px; 
+            bottom: -150px; /* ԻՋԵՑՎԱԾ ԷՋԻՑ ՆԵՐՔԵՎ */
             right: 0;
             width: 350px; 
             max-width: 60%;
@@ -557,14 +553,12 @@
             .icon-svg { width: 20px; height: 20px; }
             
             .message-section {
-                padding-top: 80px; 
+                padding-top: 150px; /* Մոբայլում նույնպես իջեցնենք */
                 padding-bottom: 10px;
-                /* ՓՈՓՈԽՎԱԾ - ՆԿԱՐԸ ԻՐԱԿԱՆ ՉԱՓՈՎ (Contain) */
                 background-size: contain;       
                 background-repeat: no-repeat;   
-                background-position: center top; 
-                min-height: auto; /* Հեռացնում ենք ֆիքսված բարձրությունը */
-                height: auto;
+                background-position: center 5%; 
+                min-height: 400px;
             }
 
             .message-title { font-size: 1.1rem; white-space: nowrap; }
@@ -573,7 +567,7 @@
             .white-date-section {
                 min-height: 10vh;
                 padding: 5px 0;
-                margin-top: -50px;
+                margin-top: -100px;
             }
 
             .date-script-white {
@@ -602,13 +596,6 @@
                 font-size: 1.6rem;
             }
 
-            .location-final-section {
-                 /* ՓՈՓՈԽՎԱԾ - ՆԿԱՐԸ ԻՐԱԿԱՆ ՉԱՓՈՎ */
-                background-size: cover;
-                min-height: auto;
-                padding: 40px 20px;
-            }
-
             .location-final-content {
                 max-width: 90%;
             }
@@ -625,17 +612,12 @@
             .details-section {
                 padding-right: 0;
                 align-items: flex-end; 
-                /* ՓՈՓՈԽՎԱԾ - ՆԿԱՐԸ ԻՐԱԿԱՆ ՉԱՓՈՎ */
-                background-size: cover;
-                min-height: auto;
-                height: auto;
-                padding-bottom: 200px; /* Տեղ նկարի համար */
             }
 
             .details-title {
                 font-size: 2rem;
                 text-align: right;
-                margin-top: 100px; /* Պակաս իջեցնենք մոբայլում */
+                margin-top: 250px; 
                 margin-right: 10px;
             }
             
@@ -644,12 +626,12 @@
                 text-align: right;
                 padding: 20px;
                 padding-right: 10px;
-                margin-bottom: 50px; 
+                margin-bottom: 150px; 
             }
 
             .corner-image {
                 width: 250px; 
-                bottom: -50px;
+                bottom: -80px;
             }
 
             .waiting-text {
@@ -671,7 +653,6 @@
 
     <!-- INTRO VIDEO SECTION (NO TEXT OVERLAY) -->
     <div class="intro-video-container" id="introVideoContainer">
-        <!-- playsinline և muted կարևոր են iPhone-ի համար -->
         <video id="introVideo" muted playsinline preload="auto">
             <source src="https://cdn.shopify.com/videos/c/o/v/95e809c20c25416fba273e04c444bd0b.mp4" type="video/mp4">
         </video>
@@ -840,14 +821,10 @@
         let hasPlayed = false;
 
         // 1. Load video and pause at 0.1s to create a clean "poster" image effect
-        // This helps fix iPhone loading issues by forcing the browser to render the first frame
         introVideo.addEventListener('loadeddata', function() {
             introVideo.currentTime = 0.1; 
             introVideo.pause();
         }, { once: true });
-        
-        // Force load immediately
-        introVideo.load();
 
         const openInvitation = () => {
             if (hasPlayed) return;
@@ -870,6 +847,7 @@
                     mainContent.classList.add('visible');
 
                     // Trigger First Screen Animations MANUALLY via JS
+                    // This ensures they appear even if CSS animations failed on mobile
                     setTimeout(() => {
                         const name = document.getElementById('animName');
                         const bride = document.getElementById('animBride');
